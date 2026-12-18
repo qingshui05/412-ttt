@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -277,6 +278,174 @@
             </div>
         </div>
     </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: AI SMART LISTING & WANTED POST MODAL                         -->
+    <!-- ===================================================================== -->
+    <div id="postModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="px-6 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-base" data-i18n="modalPostTitle">AI 智慧刊登與徵求發布</h3>
+                    <p class="text-[11px] text-emerald-100" data-i18n="modalPostSub">選擇出售或徵求買物，AI 將自動協助分類、估價並進行安全審核</p>
+                </div>
+                <button type="button" onclick="closePostModal()" class="text-emerald-100 hover:text-white p-1.5 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="postForm" onsubmit="submitNewItem(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <!-- Toggle Sell vs Wanted -->
+                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+                    <button type="button" id="tabTypeSell" onclick="switchPostType('SELL')" class="py-2 px-3 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-tag"></i>
+                        <span data-i18n="typeSellTab">我要賣東西 (出售)</span>
+                    </button>
+                    <button type="button" id="tabTypeWanted" onclick="switchPostType('WANTED')" class="py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span data-i18n="typeWantedTab">我要買東西 (徵求)</span>
+                    </button>
+                </div>
+
+                <!-- Step 1: Image Upload & Quick Demo Presets -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-700" data-i18n="step1Label">上傳物品照片 (選填，未上傳將自動套用預設圖示)</label>
+                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-emerald-500 transition cursor-pointer bg-slate-50" onclick="document.getElementById('imageFileInput').click()">
+                        <input type="file" id="imageFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                        <img id="imagePreview" class="hidden max-h-40 mx-auto rounded-lg object-cover mb-2 border border-slate-200" alt="Preview">
+                        <div id="uploadPlaceholder" class="py-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-emerald-500 mb-1"></i>
+                            <p class="text-xs font-medium text-slate-600" data-i18n="clickToUpload">點擊選擇照片或拍照上傳</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span class="text-slate-400" data-i18n="demoPresetHint">💡 Demo 快速測試範例（免找圖）：</span>
+                            <button type="button" onclick="loadDemoPreset('book')" class="px-2 py-1 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold transition">📘 Python 教科書</button>
+                            <button type="button" onclick="loadDemoPreset('headphone')" class="px-2 py-1 rounded-md bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold transition">🎧 降噪耳機</button>
+                            <button type="button" onclick="loadDemoPreset('fan')" class="px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-700 font-semibold transition">🌀 桌面循環扇</button>
+                        </div>
+                        <button type="button" onclick="runAIVisionAnalysis()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i>
+                            <span data-i18n="runAiBtn">執行 AI 辨識與自動填表</span>
+                        </button>
+                    </div>
+
+                    <div id="aiAnalysisStatus" class="hidden p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <span id="aiStatusText">AI 分析中...</span>
+                    </div>
+                </div>
+
+                <!-- Step 2: Form Fields -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldTitle">物品名稱 *</label>
+                        <input type="text" id="itemTitle" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" placeholder="例如：Python 機器學習教科書">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldCategory">AI 自動分類 *</label>
+                        <select id="itemCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-emerald-500">
+                            <option value="BOOKS">📚 教科書 / 書籍 (BOOKS)</option>
+                            <option value="ELECTRONICS">💻 3C / 電腦周邊 (ELECTRONICS)</option>
+                            <option value="DORM">🏠 宿舍家電 / 生活 (DORM)</option>
+                            <option value="TRANSPORT">🚲 交通代步 (TRANSPORT)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label id="priceFieldLabel" class="block text-xs font-bold text-slate-700" data-i18n="fieldPrice">建議售價 (NTD) *</label>
+                            <span id="aiPriceBadge" class="hidden px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">✨ AI 估價完成</span>
+                        </div>
+                        <input type="number" id="itemPrice" required min="0" value="300" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldCondition">新舊程度 & 面交地點</label>
+                        <input type="text" id="itemLocation" value="九成新｜崑山科大 圖書館前" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldLineId">聯絡 LINE ID (方便校內聯繫)</label>
+                        <input type="text" id="itemLineId" value="ksu_swap_demo" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldEmail">校內認證信箱 (@g.ksu.edu.tw)</label>
+                        <input type="email" id="itemEmail" value="s11200001@g.ksu.edu.tw" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldDesc">AI 生成商品/徵求描述 *</label>
+                        <textarea id="itemDesc" required rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" placeholder="描述商品狀況或徵求條件..."></textarea>
+                    </div>
+                </div>
+
+                <!-- AI Moderation Warning Alert -->
+                <div id="moderationAlert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                    <span id="moderationText"></span>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closePostModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50" data-i18n="cancelBtn">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span data-i18n="publishBtn">通過 AI 審核並同步至雲端</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: ITEM DETAIL, CLOUD CHAT & ORDER MANAGEMENT MODAL             -->
+    <!-- ===================================================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div id="detailContent" class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <!-- Rendered dynamically via renderDetailModalContent() -->
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: SYSTEM ARCHITECTURE & CLOUD LOGS MODAL                       -->
+    <!-- ===================================================================== -->
+    <div id="archModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-diagram-project text-sky-400"></i>
+                    <h3 class="font-bold text-base" data-i18n="archModalTitle">系統雲端架構與 AI 技術說明 (專題簡報參考)</h3>
+                </div>
+                <button type="button" onclick="closeArchitectureModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+                        <div class="font-bold text-emerald-900 flex items-center gap-1.5"><i class="fa-solid fa-globe text-emerald-600"></i> 1. Frontend & Auth</div>
+                        <p class="text-emerald-800 leading-relaxed">GitHub Pages / Vercel / Firebase Hosting 全球 CDN 部署，支援繁中 / EN / Tiếng Việt 與 @g.ksu.edu.tw 校內認證。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 space-y-1.5">
+                        <div class="font-bold text-purple-900 flex items-center gap-1.5"><i class="fa-solid fa-microchip text-purple-600"></i> 2. AI Engine</div>
+                        <p class="text-purple-800 leading-relaxed">Gemini Vision 自動辨識分類與估價、Semantic Search 語意情境推薦、Content Moderation 違禁品與防詐騙守衛。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-1.5">
+                        <div class="font-bold text-sky-900 flex items-center gap-1.5"><i class="fa-solid fa-database text-sky-600"></i> 3. Cloud Backend & DB</div>
+                        <p class="text-sky-800 leading-relaxed">Cloud Run Serverless 自動擴展，搭配 Cloud Storage 圖片儲存與 Cloud NoSQL / LocalStorage 即時狀態同步。</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-800">
+                    <div class="bg-slate-800 text-slate-200 px-4 py-2 text-xs font-mono flex items-center justify-between">
+                        <span><i class="fa-solid fa-terminal text-emerald-400 mr-2"></i>Cloud Telemetry & API Logs (asia-east1)</span>
+                        <span class="text-emerald-400">● LIVE</span>
+                    </div>
+                    <div id="cloudLogConsole" class="bg-slate-950 text-emerald-400 font-mono text-[11px] p-4 h-40 overflow-y-auto space-y-1">
+                        <div>[SYSTEM] KSU SmartSwap Cloud SPA initialized successfully.</div>
+                        <div>[AUTH] Campus domain verification ready (@g.ksu.edu.tw).</div>
+                        <div>[AI-ENGINE] Vision, Semantic Search & Anti-Scam Guard online.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- MODAL 4: STUDENT LOGIN & GRADE / SEMESTER PROFILE (AI PERSONALIZATION)-->
