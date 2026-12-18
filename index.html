@@ -102,6 +102,10 @@
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openProfileModal()" id="profileNavBtn" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Student Login & Grade Profile">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span id="profileNavText" data-i18n="loginProfileBtn">登入 / 年級設定</span>
+                </button>
                 <button onclick="openArchitectureModal()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-medium flex items-center gap-2 transition" title="System Architecture">
                     <i class="fa-solid fa-diagram-project text-sky-600"></i>
                     <span class="hidden md:inline" data-i18n="archBtn">系統架構圖</span>
@@ -185,6 +189,37 @@
 
     <!-- Main Marketplace Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- AI Exam Season & Personalized Study Recommendation Banner -->
+        <div id="aiPersonalizedBanner" class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-600 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-amber-300"></i>
+                        <span id="examBadgeText">AI 智慧推薦引擎</span>
+                    </span>
+                    <span id="studentProfileTag" class="px-2.5 py-0.5 rounded-full bg-slate-900/30 text-[11px] font-medium">
+                        尚未設定年級（點擊右側登入個人化推薦）
+                    </span>
+                </div>
+                <h2 id="aiBannerTitle" class="text-base sm:text-lg font-bold tracking-tight">
+                    🎯 AI 偵測到「期中 / 期末考複習季」即將來臨！
+                </h2>
+                <p id="aiBannerDesc" class="text-xs sm:text-sm text-indigo-100 max-w-3xl">
+                    設定您的年級與學期後，AI 將自動為您推薦對應的複習教科書、考古題筆記與圖書館備考用品。
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="applyExamRecommendations()" class="px-4 py-2 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <span data-i18n="viewRecsBtn">查看 AI 推薦書單與用品</span>
+                </button>
+                <button onclick="openProfileModal()" class="px-3.5 py-2 rounded-xl bg-slate-900/30 hover:bg-slate-900/50 text-white border border-white/20 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span data-i18n="editProfileBtn">切換年級 / 考試階段</span>
+                </button>
+            </div>
+        </div>
+
         <!-- Category Filters & Cloud Metrics -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <!-- Category Pills -->
@@ -244,223 +279,82 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: AI SMART LISTING (IMAGE RECOGNITION + PRICE + MODERATION)    -->
+    <!-- MODAL 4: STUDENT LOGIN & GRADE / SEMESTER PROFILE (AI PERSONALIZATION)-->
     <!-- ===================================================================== -->
-    <div id="postModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
-            <!-- Modal Header -->
-            <div class="px-6 py-4 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between">
+    <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="px-6 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
+                        <i class="fa-solid fa-user-graduate"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-base" data-i18n="modalPostTitle">AI 智慧刊登與自動估價</h3>
-                        <p class="text-[11px] text-slate-300" data-i18n="modalPostSub">上傳照片後，Vision AI 將自動辨識品項、生成文案並進行安全審核</p>
+                        <h3 class="font-bold text-base" data-i18n="profileModalTitle">學生登入與學習階段設定</h3>
+                        <p class="text-[11px] text-indigo-100" data-i18n="profileModalSub">告訴 AI 您的年級與學期，自動推薦最適合的書單與用品</p>
                     </div>
                 </div>
-                <button onclick="closePostModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition">
+                <button onclick="closeProfileModal()" class="text-indigo-100 hover:text-white p-1.5 rounded-lg">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
-            <!-- Modal Body -->
-            <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-                <!-- Post Type Switcher (Sell vs Wanted/Buy) -->
-                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200">
-                    <button type="button" id="tabTypeSell" onclick="switchPostType('SELL')" class="py-2 px-3 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1.5 transition">
-                        <i class="fa-solid fa-tag"></i>
-                        <span data-i18n="typeSellTab">我要賣東西 (出售)</span>
-                    </button>
-                    <button type="button" id="tabTypeWanted" onclick="switchPostType('WANTED')" class="py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                        <span data-i18n="typeWantedTab">我要買東西 (徵求)</span>
-                    </button>
-                </div>
-
-                <!-- Step 1: Image Upload & AI Recognition -->
+            <form onsubmit="saveStudentProfile(event)" class="p-6 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                        1. <span data-i18n="step1Label">上傳物品照片 (選填，未上傳將使用預設圖示)</span>
-                    </label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                        <!-- Upload Dropzone -->
-                        <label for="itemImageInput" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-xl p-4 text-center cursor-pointer bg-slate-50 hover:bg-emerald-50/40 transition flex flex-col items-center justify-center min-h-[160px] relative overflow-hidden">
-                            <img id="imagePreview" src="" alt="Preview" class="hidden absolute inset-0 w-full h-full object-cover">
-                            <div id="uploadPlaceholder" class="space-y-1.5">
-                                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                                    <i class="fa-solid fa-camera"></i>
-                                </div>
-                                <p class="text-xs font-semibold text-slate-700" data-i18n="clickToUpload">點擊選擇照片或拍照上傳</p>
-                                <p class="text-[11px] text-slate-400">支援 JPG, PNG, WEBP</p>
-                            </div>
-                            <input type="file" id="itemImageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
-                        </label>
-
-                        <!-- AI Trigger & Sample Presets for Live Demo -->
-                        <div class="space-y-2.5">
-                            <button type="button" id="analyzeBtn" onclick="runAIVisionAnalysis()" 
-                                class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition">
-                                <i class="fa-solid fa-microchip"></i>
-                                <span data-i18n="runAiBtn">執行 AI 辨識與自動填表</span>
-                            </button>
-                            
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                                <p class="text-[11px] font-semibold text-slate-500 mb-2" data-i18n="demoPresetHint">💡 Demo 快速測試範例（免找圖）：</p>
-                                <div class="flex flex-wrap gap-1.5">
-                                    <button type="button" onclick="loadDemoPreset('book')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 text-[11px] text-slate-700 transition">📘 Python 教科書</button>
-                                    <button type="button" onclick="loadDemoPreset('headphone')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 text-[11px] text-slate-700 transition">🎧 藍牙降噪耳機</button>
-                                    <button type="button" onclick="loadDemoPreset('fan')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 text-[11px] text-slate-700 transition">🌀 桌面循環扇</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- AI Processing Status Log -->
-                    <div id="aiAnalysisStatus" class="hidden mt-3 p-3 rounded-xl bg-slate-900 text-emerald-400 text-xs font-mono flex items-center gap-2.5">
-                        <i class="fa-solid fa-circle-notch fa-spin"></i>
-                        <span id="aiStatusText">正在透過 Cloud Run 呼叫 Gemini Vision API 分析影像特徵...</span>
-                    </div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="labelStudentEmail">校內信箱 (@g.ksu.edu.tw)</label>
+                    <input type="email" id="profileEmail" required value="s11204108@g.ksu.edu.tw" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-500">
                 </div>
 
-                <!-- Step 2: Auto-filled Product Form -->
-                <form id="postForm" onsubmit="submitNewItem(event)" class="space-y-4 border-t border-slate-200 pt-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fieldTitle">物品名稱 *</label>
-                            <input type="text" id="itemTitle" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" placeholder="例如：計算機概論 第13版">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fieldCategory">AI 自動分類 *</label>
-                            <select id="itemCategory" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 bg-white">
-                                <option value="BOOKS">📚 教科書/書籍 (Books)</option>
-                                <option value="ELECTRONICS">💻 3C/電腦周邊 (Electronics)</option>
-                                <option value="DORM">🏠 宿舍家電/生活 (Dorm & Living)</option>
-                                <option value="TRANSPORT">🚲 交通代步 (Transport)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">
-                                <span id="priceFieldLabel" data-i18n="fieldPrice">建議售價 (NTD) *</span>
-                                <span id="aiPriceBadge" class="hidden ml-1.5 px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">AI 估價完成</span>
-                            </label>
-                            <input type="number" id="itemPrice" required min="0" value="300" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" placeholder="350">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fieldCondition">新舊程度 & 面交地點</label>
-                            <input type="text" id="itemLocation" required value="九成新｜崑山科大 圖書館前" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fieldLineId">賣家 LINE ID (方便校內聯繫)</label>
-                            <input type="text" id="itemLineId" required value="ksu_swap_demo" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" placeholder="例如：ksu_student88">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="fieldEmail">校內認證信箱 (@g.ksu.edu.tw)</label>
-                            <input type="text" id="itemEmail" required value="s11200001@g.ksu.edu.tw" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 text-slate-600 focus:outline-none">
-                        </div>
-                    </div>
-
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">
-                            <span data-i18n="fieldDesc">AI 生成商品描述 *</span>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="labelYear">請問您現在讀幾年級？</label>
+                        <select id="profileYear" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-indigo-500">
+                            <option value="1">大一 (Year 1)</option>
+                            <option value="2">大二 (Year 2)</option>
+                            <option value="3" selected>大三 (Year 3)</option>
+                            <option value="4">大四 (Year 4)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="labelSemester">目前是哪一個學期？</label>
+                        <select id="profileSemester" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-indigo-500">
+                            <option value="1">上學期 (Sem 1)</option>
+                            <option value="2">下學期 (Sem 2)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelPhase">目前學習 / 考試階段 (AI 將依此推送書單)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="studyPhase" value="START" class="peer sr-only">
+                            <div class="text-center py-2 px-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600 transition">
+                                開學季<br><span class="text-[10px] font-normal opacity-80">買教科書/宿舍</span>
+                            </div>
                         </label>
-                        <textarea id="itemDesc" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500" placeholder="AI 將根據照片自動撰寫商品特色與交易注意事項..."></textarea>
-                    </div>
-
-                    <!-- AI Content Moderation Warning Box -->
-                    <div id="moderationAlert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
-                        <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
-                        <span id="moderationText"></span>
-                    </div>
-
-                    <!-- Submit Footer -->
-                    <div class="flex items-center justify-end gap-3 pt-2">
-                        <button type="button" onclick="closePostModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50 transition" data-i18n="cancelBtn">取消</button>
-                        <button type="submit" id="submitPostBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md flex items-center gap-2 transition">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <span data-i18n="publishBtn">通過 AI 審核並同步至雲端</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 2: ITEM DETAIL & CAMPUS CHAT / TRANSACTION                      -->
-    <!-- ===================================================================== -->
-    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-6">
-            <div id="detailContent">
-                <!-- Populated dynamically -->
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 3: CLOUD & AI SYSTEM ARCHITECTURE (FOR PROPOSAL/FINAL REPORT)   -->
-    <!-- ===================================================================== -->
-    <div id="archModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
-            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-diagram-project text-sky-400"></i>
-                    <h3 class="font-bold text-base" data-i18n="archModalTitle">系統雲端架構與 AI 技術說明 (專題簡報參考)</h3>
-                </div>
-                <button onclick="closeArchitectureModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-6 text-sm text-slate-700 max-h-[80vh] overflow-y-auto">
-                <!-- Visual Architecture Flow -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
-                        <div class="text-sky-700 font-bold text-xs uppercase mb-1">1. Frontend & Auth</div>
-                        <h4 class="font-bold text-slate-900 mb-1.5">雲端前端託管與校園認證</h4>
-                        <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
-                            <li>部署於 <strong>Vercel / Firebase Hosting</strong> (CDN 全球加速)</li>
-                            <li>限制 <code>@g.ksu.edu.tw</code> 校內信箱驗證，防範校外詐騙</li>
-                        </ul>
-                    </div>
-                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-                        <div class="text-emerald-700 font-bold text-xs uppercase mb-1">2. AI Engine (Gemini API)</div>
-                        <h4 class="font-bold text-slate-900 mb-1.5">三大核心智慧模組</h4>
-                        <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
-                            <li><strong>Vision 辨識：</strong>自動識別物品類別、新舊與合理二手價</li>
-                            <li><strong>Semantic Search：</strong>語意理解情境需求（如「期末考用書」）</li>
-                            <li><strong>Content Moderation：</strong>自動過濾違禁品與不當言論</li>
-                        </ul>
-                    </div>
-                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-                        <div class="text-amber-700 font-bold text-xs uppercase mb-1">3. Cloud Backend & DB</div>
-                        <h4 class="font-bold text-slate-900 mb-1.5">無伺服器與雲端儲存</h4>
-                        <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
-                            <li><strong>Serverless API：</strong>Google Cloud Run 自動擴展應對開學/期末高峰</li>
-                            <li><strong>Cloud Storage：</strong>AWS S3 / Firebase Storage 儲存商品圖檔</li>
-                            <li><strong>Cloud NoSQL：</strong>Firestore 即時同步商品與交易狀態</li>
-                        </ul>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="studyPhase" value="MIDTERM" class="peer sr-only">
+                            <div class="text-center py-2 px-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
+                                期中考季<br><span class="text-[10px] font-normal opacity-80">複習書/筆記</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="studyPhase" value="FINAL" class="peer sr-only" checked>
+                            <div class="text-center py-2 px-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 transition">
+                                期末考季<br><span class="text-[10px] font-normal opacity-80">衝刺書/報告</span>
+                            </div>
+                        </label>
                     </div>
                 </div>
 
-                <!-- Live Cloud Log Console -->
-                <div class="bg-slate-950 rounded-xl p-4 text-xs font-mono text-slate-300">
-                    <div class="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2 mb-2">
-                        <span><i class="fa-solid fa-terminal text-emerald-400 mr-1.5"></i>Cloud Telemetry & API Logs</span>
-                        <span class="text-emerald-400">Region: asia-east1 (Taiwan)</span>
-                    </div>
-                    <div id="cloudLogConsole" class="space-y-1 max-h-36 overflow-y-auto text-[11px]">
-                        <div>[SYSTEM] Connected to Cloud Edge Node (asia-east1-a) - Latency: 18ms</div>
-                        <div>[AUTH] Campus OAuth2 Provider (@g.ksu.edu.tw) Ready</div>
-                        <div>[AI-MODEL] Gemini Vision & Semantic Engine Initialized</div>
-                    </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50" data-i18n="cancelBtn">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span data-i18n="saveProfileBtn">登入並啟動 AI 個人化推薦</span>
+                    </button>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
 
@@ -540,7 +434,17 @@
                 markSoldBtn: "確認售出 (標記為已沒貨)",
                 cancelOrderBtn: "取消訂單 (恢復販售)",
                 removeListingBtn: "下架並移除貼文",
-                copyCodeBtn: "複製完整程式碼 (GitHub)"
+                copyCodeBtn: "複製完整程式碼 (GitHub)",
+                loginProfileBtn: "登入 / 年級設定",
+                viewRecsBtn: "查看 AI 推薦書單與用品",
+                editProfileBtn: "切換年級 / 考試階段",
+                profileModalTitle: "學生登入與學習階段設定",
+                profileModalSub: "告訴 AI 您的年級與學期，自動推薦最適合的書單與用品",
+                labelStudentEmail: "校內信箱 (@g.ksu.edu.tw)",
+                labelYear: "請問您現在讀幾年級？",
+                labelSemester: "目前是哪一個學期？",
+                labelPhase: "目前學習 / 考試階段 (AI 將依此推送書單)",
+                saveProfileBtn: "登入並啟動 AI 個人化推薦"
             },
             en: {
                 cloudStatus: "Cloud Architecture: Online",
@@ -603,7 +507,17 @@
                 markSoldBtn: "Mark as Sold Out",
                 cancelOrderBtn: "Cancel Order (Relist)",
                 removeListingBtn: "Remove Post",
-                copyCodeBtn: "Copy Full Code (GitHub)"
+                copyCodeBtn: "Copy Full Code (GitHub)",
+                loginProfileBtn: "Login / Year Setup",
+                viewRecsBtn: "View AI Recommended Items",
+                editProfileBtn: "Change Year / Exam Season",
+                profileModalTitle: "Student Login & Study Profile",
+                profileModalSub: "Tell AI your year & semester for tailored book & gear recommendations",
+                labelStudentEmail: "Campus Email (@g.ksu.edu.tw)",
+                labelYear: "What year are you in?",
+                labelSemester: "Which semester?",
+                labelPhase: "Current Study / Exam Phase",
+                saveProfileBtn: "Login & Activate AI Recommendations"
             },
             vi: {
                 cloudStatus: "Kiến trúc Cloud: Trực tuyến",
@@ -666,7 +580,17 @@
                 markSoldBtn: "Chốt đã bán (Hết hàng)",
                 cancelOrderBtn: "Hủy đặt hàng (Mở bán lại)",
                 removeListingBtn: "Gỡ khỏi trang bán",
-                copyCodeBtn: "Sao chép toàn bộ Code (GitHub)"
+                copyCodeBtn: "Sao chép toàn bộ Code (GitHub)",
+                loginProfileBtn: "Đăng nhập / Chọn năm học",
+                viewRecsBtn: "Xem sách & đồ dùng AI gợi ý",
+                editProfileBtn: "Đổi năm học / Mùa thi",
+                profileModalTitle: "Đăng nhập & Thiết lập Hồ sơ Học tập",
+                profileModalSub: "Cho AI biết bạn học năm mấy, kỳ nào để tự động đề xuất sách & đồ dùng",
+                labelStudentEmail: "Email trường (@g.ksu.edu.tw)",
+                labelYear: "Bạn đang học năm mấy?",
+                labelSemester: "Học kỳ nào?",
+                labelPhase: "Giai đoạn học tập / Mùa thi",
+                saveProfileBtn: "Đăng nhập & Bật gợi ý AI"
             }
         };
 
@@ -803,7 +727,7 @@
         function setLanguage(lang) {
             currentLang = lang;
             ['zh', 'en', 'vi'].forEach(l => {
-                const btn = document.getElementById(`btn-lang-${l}`);
+                const btn = document.getElementById(btn-lang-${l});
                 if (btn) {
                     btn.className = l === lang
                         ? 'px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-600 text-white transition'
@@ -991,7 +915,7 @@
             currentSearchIds = items
                 .filter(i => i.title.toLowerCase().includes(q) || i.description.toLowerCase().includes(q) || i.location.toLowerCase().includes(q))
                 .map(i => i.id);
-            addCloudLog(`[SEARCH] Standard keyword query "${q}" -> ${currentSearchIds.length} hits`);
+            addCloudLog([SEARCH] Standard keyword query "${q}" -> ${currentSearchIds.length} hits);
             renderProducts();
         }
 
@@ -1012,37 +936,37 @@
             if (qLower.includes('期末') || qLower.includes('書') || qLower.includes('程式') || qLower.includes('exam') || qLower.includes('book') || qLower.includes('ôn thi') || qLower.includes('sách')) {
                 matchedIds = items.filter(i => i.category === 'BOOKS' || i.title.includes('鍵盤')).map(i => i.id);
                 explanation = currentLang === 'zh'
-                    ? `語意推論：偵測到「學習與考試準備」情境，自動為您關聯專業教科書、課程用書及適合撰寫期末報告的周邊設備。`
+                    ? 語意推論：偵測到「學習與考試準備」情境，自動為您關聯專業教科書、課程用書及適合撰寫期末報告的周邊設備。
                     : (currentLang === 'en'
-                        ? `Semantic Inference: Detected "Exam Prep & Study" context; matched relevant textbooks and report-writing accessories.`
-                        : `Suy luận ngữ cảnh: Nhận diện nhu cầu "Ôn thi & Học tập", tự động gợi ý sách giáo trình và thiết bị làm báo cáo.`);
+                        ? Semantic Inference: Detected "Exam Prep & Study" context; matched relevant textbooks and report-writing accessories.
+                        : Suy luận ngữ cảnh: Nhận diện nhu cầu "Ôn thi & Học tập", tự động gợi ý sách giáo trình và thiết bị làm báo cáo.);
             } else if (qLower.includes('宿舍') || qLower.includes('散熱') || qLower.includes('夏天') || qLower.includes('dorm') || qLower.includes('cooling') || qLower.includes('ký túc')) {
                 matchedIds = items.filter(i => i.category === 'DORM').map(i => i.id);
                 explanation = currentLang === 'zh'
-                    ? `語意推論：偵測到「宿舍居住與消暑」需求，已優先篩選出適合宿舍空間的節能循環扇與生活家電。`
+                    ? 語意推論：偵測到「宿舍居住與消暑」需求，已優先篩選出適合宿舍空間的節能循環扇與生活家電。
                     : (currentLang === 'en'
-                        ? `Semantic Inference: Detected "Dormitory & Cooling" context; prioritized compact dorm appliances.`
-                        : `Suy luận ngữ cảnh: Nhận diện nhu cầu "Sinh hoạt & Làm mát KTX", ưu tiên quạt tuần hoàn và đồ gia dụng.`);
+                        ? Semantic Inference: Detected "Dormitory & Cooling" context; prioritized compact dorm appliances.
+                        : Suy luận ngữ cảnh: Nhận diện nhu cầu "Sinh hoạt & Làm mát KTX", ưu tiên quạt tuần hoàn và đồ gia dụng.);
             } else if (qLower.includes('報告') || qLower.includes('上課') || qLower.includes('耳機') || qLower.includes('電腦') || qLower.includes('online') || qLower.includes('báo cáo')) {
                 matchedIds = items.filter(i => i.category === 'ELECTRONICS').map(i => i.id);
                 explanation = currentLang === 'zh'
-                    ? `語意推論：偵測到「數位學習與專題製作」情境，推薦降噪耳機與多裝置藍牙鍵盤以提升效率。`
+                    ? 語意推論：偵測到「數位學習與專題製作」情境，推薦降噪耳機與多裝置藍牙鍵盤以提升效率。
                     : (currentLang === 'en'
-                        ? `Semantic Inference: Detected "Digital Learning & Project Work" context; matched noise-canceling headphones and wireless keyboards.`
-                        : `Suy luận ngữ cảnh: Nhận diện nhu cầu "Học online & Làm đồ án", gợi ý tai nghe chống ồn và bàn phím không dây.`);
+                        ? Semantic Inference: Detected "Digital Learning & Project Work" context; matched noise-canceling headphones and wireless keyboards.
+                        : Suy luận ngữ cảnh: Nhận diện nhu cầu "Học online & Làm đồ án", gợi ý tai nghe chống ồn và bàn phím không dây.);
             } else {
                 matchedIds = items
                     .filter(i => i.title.toLowerCase().includes(qLower) || i.description.toLowerCase().includes(qLower))
                     .map(i => i.id);
                 explanation = currentLang === 'zh'
-                    ? `語意向量比對完成：已根據「${q}」的關鍵特徵找出最相關的校園二手貼文。`
-                    : `Semantic vector match completed for "${q}".`;
+                    ? 語意向量比對完成：已根據「${q}」的關鍵特徵找出最相關的校園二手貼文。
+                    : Semantic vector match completed for "${q}".;
             }
 
             currentSearchIds = matchedIds;
             reasonEl.textContent = explanation;
             banner.classList.remove('hidden');
-            addCloudLog(`[AI-SEMANTIC] Query="${q}" -> Matched ${matchedIds.length} items`);
+            addCloudLog([AI-SEMANTIC] Query="${q}" -> Matched ${matchedIds.length} items);
             renderProducts();
         }
 
@@ -1090,7 +1014,7 @@
                 preview.src = uploadedImageBase64;
                 preview.classList.remove('hidden');
                 document.getElementById('uploadPlaceholder').classList.add('hidden');
-                addCloudLog(`[STORAGE] Buffered image (${Math.round(file.size / 1024)} KB) for Vision AI`);
+                addCloudLog([STORAGE] Buffered image (${Math.round(file.size / 1024)} KB) for Vision AI);
             };
             reader.readAsDataURL(file);
         }
@@ -1145,7 +1069,7 @@
             document.getElementById('itemDesc').value = data.desc;
             document.getElementById('aiPriceBadge').classList.remove('hidden');
 
-            addCloudLog(`[AI-VISION] Preset "${presetKey}" analyzed -> Category=${data.category}, Suggested=${data.price} NTD`);
+            addCloudLog([AI-VISION] Preset "${presetKey}" analyzed -> Category=${data.category}, Suggested=${data.price} NTD);
             showToast(currentLang === 'zh' ? '✨ AI 已自動辨識並填寫表單！' : '✨ AI auto-filled item details!', 'success');
         }
 
@@ -1170,8 +1094,8 @@
                     const descInput = document.getElementById('itemDesc');
                     if (!descInput.value.trim()) {
                         descInput.value = currentPostType === 'WANTED'
-                            ? `【AI 智慧徵求】誠徵「${currentTitle}」，希望功能與外觀良好，可於崑山科大校內約時間當面確認交易。`
-                            : `【AI 智慧摘要】「${currentTitle}」品項保存良好，價格實惠，適合校內同學接手使用，歡迎私訊預約校內面交。`;
+                            ? 【AI 智慧徵求】誠徵「${currentTitle}」，希望功能與外觀良好，可於崑山科大校內約時間當面確認交易。
+                            : 【AI 智慧摘要】「${currentTitle}」品項保存良好，價格實惠，適合校內同學接手使用，歡迎私訊預約校內面交。;
                     }
                     document.getElementById('aiPriceBadge').classList.remove('hidden');
                     showToast(currentLang === 'zh' ? '✨ AI 已完成文案優化與價格評估！' : '✨ AI completed description & valuation!', 'success');
@@ -1204,16 +1128,16 @@
 
             // AI Content Moderation Check
             const bannedKeywords = ['香菸', '電子煙', '酒', '大麻', '槍', '刀', '代寫', '作弊', '賭博', 'vape', 'cigarette', 'weapon', 'thuốc lá'];
-            const combinedText = `${title} ${desc}`.toLowerCase();
+            const combinedText = ${title} ${desc}.toLowerCase();
             const hitWord = bannedKeywords.find(w => combinedText.includes(w));
 
             const modAlert = document.getElementById('moderationAlert');
             if (hitWord) {
                 modAlert.classList.remove('hidden');
                 document.getElementById('moderationText').textContent = currentLang === 'zh'
-                    ? `⚠️ AI 內容安全審核攔截：偵測到疑似校園違禁品或不當關鍵字「${hitWord}」，請修改後再發布！`
-                    : `⚠️ AI Content Moderation Blocked: Prohibited keyword "${hitWord}" detected. Please revise your listing.`;
-                addCloudLog(`[AI-MODERATION] BLOCKED post containing "${hitWord}"`);
+                    ? ⚠️ AI 內容安全審核攔截：偵測到疑似校園違禁品或不當關鍵字「${hitWord}」，請修改後再發布！
+                    : ⚠️ AI Content Moderation Blocked: Prohibited keyword "${hitWord}" detected. Please revise your listing.;
+                addCloudLog([AI-MODERATION] BLOCKED post containing "${hitWord}");
                 return;
             }
             modAlert.classList.add('hidden');
@@ -1224,12 +1148,12 @@
             const newItem = {
                 id: Date.now(),
                 postType: currentPostType,
-                title: currentPostType === 'WANTED' && !title.includes('徵求') ? `【徵求】${title}` : title,
+                title: currentPostType === 'WANTED' && !title.includes('徵求') ? 【徵求】${title} : title,
                 category: category,
                 price: price,
-                aiSuggestedRange: currentPostType === 'WANTED' ? `預算 ${minRange} - ${maxRange} NTD` : `${minRange} - ${maxRange} NTD`,
+                aiSuggestedRange: currentPostType === 'WANTED' ? 預算 ${minRange} - ${maxRange} NTD : ${minRange} - ${maxRange} NTD,
                 location: location,
-                seller: `校內認證用戶 (${email.split('@')[0]})`,
+                seller: 校內認證用戶 (${email.split('@')[0]}),
                 sellerEmail: email,
                 sellerLineId: lineId,
                 description: desc,
@@ -1254,7 +1178,7 @@
 
             closePostModal();
             resetFilters();
-            addCloudLog(`[CLOUD-DB] Inserted ${newItem.postType} item ID=${newItem.id} -> Synced to Firestore`);
+            addCloudLog([CLOUD-DB] Inserted ${newItem.postType} item ID=${newItem.id} -> Synced to Firestore);
             showToast(currentLang === 'zh'
                 ? '✅ 已通過 AI 安全審核並成功發布至雲端！'
                 : '✅ Verified by AI & published to Cloud!', 'success');
@@ -1274,8 +1198,8 @@
                     {
                         sender: 'seller',
                         text: item.postType === 'WANTED'
-                            ? `你好！我正在徵求「${item.title}」，如果你手邊剛好有想出清，歡迎直接留言或加我 LINE 討論面交時間！`
-                            : `你好！這件「${item.title}」目前還在喔，歡迎約在 ${item.location.split('｜')[1] || '崑山科大校內'} 當面檢查物品！`,
+                            ? 你好！我正在徵求「${item.title}」，如果你手邊剛好有想出清，歡迎直接留言或加我 LINE 討論面交時間！
+                            : 你好！這件「${item.title}」目前還在喔，歡迎約在 ${item.location.split('｜')[1] || '崑山科大校內'} 當面檢查物品！,
                         time: '系統自動連線'
                     }
                 ];
@@ -1419,7 +1343,7 @@
             // AI Anti-Scam Check
             const scamPatterns = ['賣貨便認證', '匯款連結', 'http://', 'https://', '帳戶凍結', '客服專員', '轉帳驗證'];
             if (scamPatterns.some(p => text.toLowerCase().includes(p))) {
-                addCloudLog(`[AI-ANTISCAM] Blocked suspicious chat link/keyword in Room #${id}`);
+                addCloudLog([AI-ANTISCAM] Blocked suspicious chat link/keyword in Room #${id});
                 showToast(currentLang === 'zh'
                     ? '🛡️ AI 防詐騙警告：偵測到疑似外部不明連結或詐騙話術，系統已自動攔截！請堅持校內當面交易。'
                     : '🛡️ AI Anti-Scam Alert: Suspicious external link/phrase blocked! Please meet in person on campus.', 'error');
@@ -1451,7 +1375,7 @@
             saveItemsToStorage();
             renderProducts();
             renderDetailModalContent(item);
-            addCloudLog(`[ORDER-SYNC] Item #${id} status -> RESERVED`);
+            addCloudLog([ORDER-SYNC] Item #${id} status -> RESERVED);
             showToast(currentLang === 'zh' ? '🤝 已預約面交！商品已保留給您。' : '🤝 Meetup reserved!', 'success');
         }
 
@@ -1462,7 +1386,7 @@
             saveItemsToStorage();
             renderProducts();
             renderDetailModalContent(item);
-            addCloudLog(`[ORDER-SYNC] Item #${id} status -> SOLD_OUT`);
+            addCloudLog([ORDER-SYNC] Item #${id} status -> SOLD_OUT);
             showToast(currentLang === 'zh' ? '✅ 已標記為「已售出 / 已沒貨」！' : '✅ Marked as Sold Out!', 'success');
         }
 
@@ -1473,7 +1397,7 @@
             saveItemsToStorage();
             renderProducts();
             renderDetailModalContent(item);
-            addCloudLog(`[ORDER-SYNC] Item #${id} order cancelled -> Re-listed as AVAILABLE`);
+            addCloudLog([ORDER-SYNC] Item #${id} order cancelled -> Re-listed as AVAILABLE);
             showToast(currentLang === 'zh' ? '🔄 已取消訂購，商品已恢復開放交易！' : '🔄 Order cancelled; post is active again!', 'info');
         }
 
@@ -1482,7 +1406,7 @@
             saveItemsToStorage();
             closeDetailModal();
             renderProducts();
-            addCloudLog(`[CLOUD-DB] Deleted listing #${id} from active marketplace`);
+            addCloudLog([CLOUD-DB] Deleted listing #${id} from active marketplace);
             showToast(currentLang === 'zh' ? '🗑️ 已成功下架並移除該筆貼文！' : '🗑️ Post removed from marketplace!', 'info');
         }
 
@@ -1497,7 +1421,7 @@
                 document.execCommand('copy');
                 document.body.removeChild(ta);
             }
-            showToast(currentLang === 'zh' ? `📋 已複製聯絡資訊：${text}` : `📋 Copied: ${text}`, 'success');
+            showToast(currentLang === 'zh' ? 📋 已複製聯絡資訊：${text} : 📋 Copied: ${text}, 'success');
         }
 
         // =========================================================================
@@ -1516,7 +1440,7 @@
             if (!consoleEl) return;
             const now = new Date().toTimeString().split(' ')[0];
             const line = document.createElement('div');
-            line.textContent = `[${now}] ${msg}`;
+            line.textContent = [${now}] ${msg};
             consoleEl.appendChild(line);
             consoleEl.scrollTop = consoleEl.scrollHeight;
         }
@@ -1525,7 +1449,7 @@
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             const bgClass = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-rose-600' : 'bg-slate-900');
-            toast.className = `${bgClass} text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition duration-300 max-w-sm`;
+            toast.className = ${bgClass} text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition duration-300 max-w-sm;
             toast.textContent = message;
             container.appendChild(toast);
 
@@ -1571,8 +1495,175 @@
 
         // Initial render on load
         window.onload = function() {
+            loadStudentProfile();
+            updateAIBanner();
             renderProducts();
-          
         };
+
+        // =========================================================================
+        // 8. STUDENT LOGIN, YEAR/SEMESTER PROFILE & AI EXAM SEASON RECOMMENDATIONS
+        // =========================================================================
+        const PROFILE_KEY = 'ksu_smartswap_student_profile';
+        let studentProfile = null;
+
+        function loadStudentProfile() {
+            try {
+                const saved = localStorage.getItem(PROFILE_KEY);
+                if (saved) studentProfile = JSON.parse(saved);
+            } catch (e) {}
+            if (!studentProfile) {
+                studentProfile = { email: 's11204108@g.ksu.edu.tw', year: '3', semester: '1', phase: 'FINAL', loggedIn: false };
+            }
+            updateProfileNavButton();
+        }
+
+        function openProfileModal() {
+            if (studentProfile) {
+                document.getElementById('profileEmail').value = studentProfile.email || 's11204108@g.ksu.edu.tw';
+                document.getElementById('profileYear').value = studentProfile.year || '3';
+                document.getElementById('profileSemester').value = studentProfile.semester || '1';
+                const radio = document.querySelector(input[name="studyPhase"][value="${studentProfile.phase || 'FINAL'}"]);
+                if (radio) radio.checked = true;
+            }
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.add('hidden');
+        }
+
+        function saveStudentProfile(event) {
+            event.preventDefault();
+            const email = document.getElementById('profileEmail').value.trim();
+            const year = document.getElementById('profileYear').value;
+            const semester = document.getElementById('profileSemester').value;
+            const phaseRadio = document.querySelector('input[name="studyPhase"]:checked');
+            const phase = phaseRadio ? phaseRadio.value : 'FINAL';
+
+            studentProfile = { email, year, semester, phase, loggedIn: true };
+            try {
+                localStorage.setItem(PROFILE_KEY, JSON.stringify(studentProfile));
+            } catch (e) {}
+
+            updateProfileNavButton();
+            updateAIBanner();
+            closeProfileModal();
+            applyExamRecommendations();
+
+            addCloudLog([AI-PERSONALIZE] Profile saved: Year=${year}, Sem=${semester}, Phase=${phase} (${email}));
+            showToast(
+                currentLang === 'zh'
+                    ? 🎓 已登入！AI 已為「大${year} 第${semester}學期」更新推薦書單與用品！
+                    : (currentLang === 'en'
+                        ? 🎓 Logged in! AI updated recommendations for Year ${year}, Sem ${semester}!
+                        : 🎓 Đã đăng nhập! AI đã cập nhật sách & đồ dùng gợi ý cho Năm ${year} - Kỳ ${semester}!),
+                'success'
+            );
+        }
+
+        function updateProfileNavButton() {
+            const textEl = document.getElementById('profileNavText');
+            if (!textEl || !studentProfile) return;
+            if (studentProfile.loggedIn) {
+                textEl.textContent = currentLang === 'zh'
+                    ? 大${studentProfile.year}・第${studentProfile.semester}學期
+                    : (currentLang === 'en'
+                        ? Year ${studentProfile.year} · Sem ${studentProfile.semester}
+                        : Năm ${studentProfile.year} · Kỳ ${studentProfile.semester});
+            } else {
+                textEl.textContent = i18n[currentLang].loginProfileBtn;
+            }
+        }
+
+        function updateAIBanner() {
+            const tagEl = document.getElementById('studentProfileTag');
+            const titleEl = document.getElementById('aiBannerTitle');
+            const descEl = document.getElementById('aiBannerDesc');
+            if (!tagEl || !titleEl || !descEl || !studentProfile) return;
+
+            const phaseMap = {
+                START: {
+                    zhTitle: 🎒 AI 開學季推薦：大${studentProfile.year} 第${studentProfile.semester}學期必備教科書與宿舍用品,
+                    zhDesc: 根據您的年級與學期，AI 優先推薦對應課程教科書、宿舍生活家電與校園通勤代步工具。,
+                    enTitle: 🎒 New Semester Picks for Year ${studentProfile.year} (Sem ${studentProfile.semester}),
+                    enDesc: AI prioritizes core textbooks, dorm essentials, and campus commuting bikes for your semester.,
+                    viTitle: 🎒 Gợi ý AI đầu kỳ cho sinh viên Năm ${studentProfile.year} (Học kỳ ${studentProfile.semester}),
+                    viDesc: AI ưu tiên đề xuất giáo trình các môn học, đồ dùng ký túc xá và xe đạp di chuyển trong trường.
+                },
+                MIDTERM: {
+                    zhTitle: 📚 AI 偵測到「期中考季」！為大${studentProfile.year}推薦複習用書與筆記設備,
+                    zhDesc: 期中複習衝刺！AI 已自動篩選出相關科目二手參考書、重點整理與適合圖書館讀書的降噪耳機。,
+                    enTitle: 📚 Midterm Exam Season! AI Study Picks for Year ${studentProfile.year},
+                    enDesc: Midterm prep is here! AI highlights review textbooks, notes, and noise-canceling headphones.,
+                    viTitle: 📚 Mùa thi Giữa kỳ! AI đề xuất sách ôn tập cho Năm ${studentProfile.year} - Kỳ ${studentProfile.semester},
+                    viDesc: Sắp đến thi giữa kỳ! AI tự động ưu tiên hiển thị sách ôn tập, đề cương và tai nghe chống ồn học thư viện.
+                },
+                FINAL: {
+                    zhTitle: 🔥 AI 偵測到「期末考 / 報告衝刺季」！大${studentProfile.year}必看複習書單與3C周邊,
+                    zhDesc: 期末衝刺模式開啟！AI 特別為您彙整高分筆記教科書、降噪耳機與撰寫專題報告必備的無線鍵盤。,
+                    enTitle: 🔥 Final Exam & Project Season! AI Picks for Year ${studentProfile.year},
+                    enDesc: Final sprint mode! AI gathers exam review books, noise-canceling headphones, and project keyboards.,
+                    viTitle: 🔥 Mùa thi Cuối kỳ & Báo cáo! Sách ôn tập AI gợi ý cho Năm ${studentProfile.year} - Kỳ ${studentProfile.semester},
+                    viDesc: Nước rút cuối kỳ! AI tự động chọn lọc sách ôn thi, tai nghe chống ồn và bàn phím không dây làm đồ án.
+                }
+            };
+
+            const info = phaseMap[studentProfile.phase] || phaseMap.FINAL;
+            if (currentLang === 'zh') {
+                tagEl.textContent = studentProfile.loggedIn ? 已登入：${studentProfile.email.split('@')[0]} (大${studentProfile.year}) : '尚未登入（點擊右側設定年級）';
+                titleEl.textContent = info.zhTitle;
+                descEl.textContent = info.zhDesc;
+            } else if (currentLang === 'en') {
+                tagEl.textContent = studentProfile.loggedIn ? Logged in: ${studentProfile.email.split('@')[0]} (Y${studentProfile.year}) : 'Guest (Click right to set year)';
+                titleEl.textContent = info.enTitle;
+                descEl.textContent = info.enDesc;
+            } else {
+                tagEl.textContent = studentProfile.loggedIn ? Đã đăng nhập: ${studentProfile.email.split('@')[0]} (Năm ${studentProfile.year}) : 'Khách (Nhấn bên phải để chọn năm học)';
+                titleEl.textContent = info.viTitle;
+                descEl.textContent = info.viDesc;
+            }
+        }
+
+        function applyExamRecommendations() {
+            const phase = studentProfile?.phase || 'FINAL';
+            const year = studentProfile?.year || '3';
+            let recIds = [];
+            let reason = '';
+
+            if (phase === 'START') {
+                recIds = items.filter(i => i.category === 'BOOKS' || i.category === 'DORM' || i.category === 'TRANSPORT').map(i => i.id);
+                reason = currentLang === 'zh'
+                    ? AI 個人化推薦（開學季・大${year}）：已為您篩選開學必備教科書、宿舍用品與通勤腳踏車。
+                    : (currentLang === 'en'
+                        ? AI Personalized (New Semester · Year ${year}): Highlighted textbooks, dorm items, and campus bikes.
+                        : AI Gợi ý cá nhân (Đầu kỳ · Năm ${year}): Đã lọc giáo trình, đồ dùng ký túc xá và xe đạp.);
+            } else if (phase === 'MIDTERM') {
+                recIds = items.filter(i => i.category === 'BOOKS' || i.title.includes('耳機')).map(i => i.id);
+                reason = currentLang === 'zh'
+                    ? AI 個人化推薦（期中考季・大${year}）：優先展示複習用教科書與適合專注讀書的降噪耳機。
+                    : (currentLang === 'en'
+                        ? AI Personalized (Midterm · Year ${year}): Prioritized review textbooks and study headphones.
+                        : AI Gợi ý cá nhân (Giữa kỳ · Năm ${year}): Ưu tiên sách ôn tập và tai nghe chống ồn học thư viện.);
+            } else {
+                recIds = items.filter(i => i.category === 'BOOKS' || i.category === 'ELECTRONICS').map(i => i.id);
+                reason = currentLang === 'zh'
+                    ? AI 個人化推薦（期末考 / 報告季・大${year}）：已為您置頂期末複習書單、降噪耳機與寫報告專用藍牙鍵盤！
+                    : (currentLang === 'en'
+                        ? AI Personalized (Final Exam · Year ${year}): Pinned exam prep books, headphones, and report keyboards!
+                        : AI Gợi ý cá nhân (Cuối kỳ · Năm ${year}): Đã ưu tiên hiển thị sách ôn thi, tai nghe chống ồn và bàn phím làm báo cáo!);
+            }
+
+            currentSearchIds = recIds;
+            const banner = document.getElementById('aiSearchBanner');
+            const reasonEl = document.getElementById('aiSearchReason');
+            if (banner && reasonEl) {
+                reasonEl.textContent = reason;
+                banner.classList.remove('hidden');
+            }
+            addCloudLog([AI-EXAM-REC] Phase=${phase}, Year=${year} -> Recommended ${recIds.length} items);
+            renderProducts();
+            document.getElementById('productGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     </script>
 </body>
+</html>
